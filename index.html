@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odonto Araçá | Clínica Odontológica | Linhares-ES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #1e3a5f;
+    --slate-dark: #0f2744;
+    --slate-mid: #2563eb;
+    --slate-light: #dbeafe;
+    --slate-pale: #eff6ff;
+    --coral: #f97316;
+    --coral-light: #ffedd5;
+    --charcoal: #1e293b;
+    --gray: #64748b;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--charcoal); }
+  nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 3px solid var(--slate-mid); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .nav-brand { display: flex; align-items: center; gap: .8rem; }
+  .nav-logo { width: 40px; height: 40px; background: var(--slate); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .nav-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--slate); font-weight: 700; line-height: 1.2; }
+  .nav-name span { display: block; font-size: 0.65rem; font-family: 'Inter', sans-serif; color: var(--gray); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--charcoal); font-size: 0.85rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--slate-mid); }
+  .nav-cta { background: var(--slate); color: #fff; padding: .55rem 1.4rem; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: background .2s; }
+  .nav-cta:hover { background: var(--slate-dark); }
+  .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; background-size: cover; background-position: center; }
+  .slide.active { opacity: 1; }
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(15,39,68,0.85) 0%, rgba(30,58,95,0.6) 60%, rgba(0,0,0,0.25) 100%); }
+  .slide-1 { background-image: url('https://images.unsplash.com/photo-1629909613654-2b1e0e1e4e4a?w=1600&q=85'); }
+  .slide-2 { background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e66?w=1600&q=85'); }
+  .slide-3 { background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1600&q=85'); }
+  .hero-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; padding-top: 72px; }
+  .hero-tag { display: inline-block; background: var(--coral); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: .4rem 1rem; border-radius: 6px; margin-bottom: 1.5rem; width: fit-content; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); color: #fff; line-height: 1.15; font-weight: 700; margin-bottom: 1.2rem; max-width: 640px; }
+  .hero-title em { font-style: italic; color: #93c5fd; }
+  .hero-sub { color: rgba(255,255,255,0.88); font-size: 1.05rem; line-height: 1.7; max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--coral); color: #fff; padding: .85rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: all .2s; }
+  .btn-primary:hover { background: #ea580c; transform: translateY(-2px); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.55); color: #fff; padding: .85rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all .2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .hero-dots { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; gap: .6rem; z-index: 3; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: all .3s; }
+  .dot.active { background: #93c5fd; width: 24px; border-radius: 4px; }
+  .sobre { padding: 6rem 8%; background: var(--white); }
+  .sobre-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .sobre-img { position: relative; border-radius: 16px; overflow: hidden; height: 460px; }
+  .sobre-img img { width: 100%; height: 100%; object-fit: cover; }
+  .sobre-corner { position: absolute; top: 2rem; right: 2rem; background: var(--coral); color: #fff; padding: .5rem 1rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; }
+  .section-label { color: var(--coral); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; margin-bottom: 1.5rem; }
+  .sobre-text { color: var(--gray); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.2rem; }
+  .sobre-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+  .tag { background: var(--slate-light); color: var(--slate); padding: .4rem 1rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+  .especialidades { padding: 6rem 8%; background: var(--slate-pale); }
+  .especialidades-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .esp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .esp-card { background: #fff; border-radius: 12px; padding: 2rem 1.8rem; transition: all .3s; border-top: 4px solid var(--slate-mid); }
+  .esp-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(30,58,95,0.12); }
+  .esp-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .esp-name { font-weight: 700; font-size: 1rem; margin-bottom: .6rem; color: var(--slate); }
+  .esp-desc { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+  .diferenciais { padding: 6rem 8%; background: var(--white); }
+  .diferenciais-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .dif-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .dif-item { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1rem 1.2rem; border-radius: 10px; background: var(--slate-pale); }
+  .dif-icon { width: 44px; height: 44px; min-width: 44px; background: var(--slate-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .dif-content h4 { font-weight: 600; margin-bottom: .3rem; font-size: 0.95rem; color: var(--slate); }
+  .dif-content p { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+  .horarios-box { background: var(--slate); border-radius: 16px; padding: 2.5rem; color: #fff; }
+  .horarios-box h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.5rem; color: #93c5fd; }
+  .horario-row { display: flex; justify-content: space-between; padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
+  .horario-row:last-child { border-bottom: none; }
+  .horario-dia { color: rgba(255,255,255,0.65); }
+  .horario-hora { font-weight: 600; color: #93c5fd; }
+  .cta { padding: 6rem 8%; background: var(--slate); text-align: center; }
+  .cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: #fff; margin-bottom: 1rem; }
+  .cta p { color: rgba(255,255,255,0.8); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .btn-cta-coral { background: var(--coral); color: #fff; padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: .5rem; transition: all .2s; }
+  .btn-cta-coral:hover { background: #ea580c; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .endereco { padding: 5rem 8%; background: var(--slate-pale); }
+  .endereco-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .endereco-info h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--slate); }
+  .info-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem; }
+  .info-row .icon { width: 40px; height: 40px; min-width: 40px; background: var(--slate-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .info-row p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+  .info-row strong { display: block; color: var(--charcoal); font-weight: 600; margin-bottom: .2rem; }
+  .map-box iframe { width: 100%; height: 260px; border-radius: 12px; border: none; }
+  footer { background: var(--slate-dark); color: rgba(255,255,255,0.5); text-align: center; padding: 2.5rem 5%; font-size: 0.8rem; }
+  footer strong { color: #93c5fd; }
+  .wa-btn { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; width: 58px; height: 58px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; transition: transform .2s; }
+  .wa-btn:hover { transform: scale(1.1); }
+  .wa-btn svg { width: 30px; height: 30px; fill: #fff; }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .sobre-inner, .diferenciais-inner, .endereco-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .esp-grid { grid-template-columns: 1fr 1fr; }
+    .sobre-img { height: 300px; }
+  }
+  @media (max-width: 480px) { .esp-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">🦷</div>
+    <div><div class="nav-name">Odonto Araçá<span>Clínica Odontológica · Linhares-ES</span></div></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#endereco">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5527999103033" target="_blank" class="nav-cta">Agendar Consulta</a>
+</nav>
+<section class="hero">
+  <div class="slide slide-1 active"></div>
+  <div class="slide slide-2"></div>
+  <div class="slide slide-3"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Odonto Araçá · Linhares, ES</span>
+    <h1 class="hero-title">Saúde bucal de qualidade <em>perto de você</em></h1>
+    <p class="hero-sub">Clínica odontológica completa no coração do bairro Araçá, com atendimento humanizado para toda a família.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5527999103033" target="_blank" class="btn-primary">Agendar pelo WhatsApp</a>
+      <a href="#especialidades" class="btn-outline">Ver Tratamentos</a>
+    </div>
+  </div>
+  <div class="hero-dots">
+    <div class="dot active" onclick="goToSlide(0)"></div>
+    <div class="dot" onclick="goToSlide(1)"></div>
+    <div class="dot" onclick="goToSlide(2)"></div>
+  </div>
+</section>
+<section class="sobre" id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-img">
+      <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800&q=85" alt="Odonto Araçá Clínica Odontológica" loading="lazy">
+      <div class="sobre-corner">Araçá · Linhares</div>
+    </div>
+    <div class="sobre-texto">
+      <p class="section-label">Odonto Araçá</p>
+      <h2 class="section-title">Cuidado odontológico que sua família merece</h2>
+      <p class="sobre-text">A Odonto Araçá é uma clínica odontológica completa, localizada na Rua Monsenhor Pedrinha, no bairro Araçá em Linhares. Atendemos pacientes de todas as idades com profissionalismo e carinho.</p>
+      <p class="sobre-text">Nossa missão é oferecer tratamentos odontológicos de qualidade com acessibilidade, conforto e atenção individualizada para cada paciente que nos visita.</p>
+      <div class="sobre-tags">
+        <span class="tag">Clínica Odontológica</span>
+        <span class="tag">Toda a Família</span>
+        <span class="tag">Araçá, Linhares</span>
+        <span class="tag">Agendamento Rápido</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="especialidades" id="especialidades">
+  <div class="especialidades-inner">
+    <div class="section-header">
+      <p class="section-label">Nossos Serviços</p>
+      <h2 class="section-title">Tratamentos Odontológicos Completos</h2>
+    </div>
+    <div class="esp-grid">
+      <div class="esp-card"><div class="esp-icon">🦷</div><div class="esp-name">Consulta e Prevenção</div><p class="esp-desc">Check-ups de rotina, limpeza profissional e orientações para manter sua saúde bucal.</p></div>
+      <div class="esp-card"><div class="esp-icon">✨</div><div class="esp-name">Estética Dental</div><p class="esp-desc">Tratamentos estéticos para realçar a beleza natural do seu sorriso.</p></div>
+      <div class="esp-card"><div class="esp-icon">⚪</div><div class="esp-name">Clareamento Dental</div><p class="esp-desc">Clareamento seguro e eficaz para um sorriso mais branco e luminoso.</p></div>
+      <div class="esp-card"><div class="esp-icon">🔩</div><div class="esp-name">Implantes e Próteses</div><p class="esp-desc">Reabilitação oral completa para devolver função e estética ao seu sorriso.</p></div>
+      <div class="esp-card"><div class="esp-icon">🦴</div><div class="esp-name">Tratamento de Canal</div><p class="esp-desc">Endodontia com técnica moderna para salvar seu dente natural com segurança.</p></div>
+      <div class="esp-card"><div class="esp-icon">👶</div><div class="esp-name">Odontopediatria</div><p class="esp-desc">Atendimento especializado e lúdico para crianças, criando hábitos saudáveis desde cedo.</p></div>
+    </div>
+  </div>
+</section>
+<section class="diferenciais" id="diferenciais">
+  <div class="diferenciais-inner">
+    <div>
+      <p class="section-label">Por que nos escolher</p>
+      <h2 class="section-title" style="margin-bottom:2.5rem;">Diferenciais que você vai perceber</h2>
+      <div class="dif-list">
+        <div class="dif-item"><div class="dif-icon">📍</div><div class="dif-content"><h4>Localização de Fácil Acesso</h4><p>No bairro Araçá, central e de fácil acesso para moradores da região.</p></div></div>
+        <div class="dif-item"><div class="dif-icon">👨‍👩‍👧</div><div class="dif-content"><h4>Atendimento Familiar</h4><p>Da criança ao adulto, toda a família cuida do sorriso em uma só clínica.</p></div></div>
+        <div class="dif-item"><div class="dif-icon">💙</div><div class="dif-content"><h4>Cuidado Humanizado</h4><p>Tratamento com empatia, respeito e atenção ao conforto de cada paciente.</p></div></div>
+        <div class="dif-item"><div class="dif-icon">📱</div><div class="dif-content"><h4>Agendamento pelo WhatsApp</h4><p>Marque sua consulta em segundos pelo WhatsApp, sem esperar na fila.</p></div></div>
+      </div>
+    </div>
+    <div class="horarios-box">
+      <h3>Horários de Atendimento</h3>
+      <div class="horario-row"><span class="horario-dia">Segunda-feira</span><span class="horario-hora">08h – 18h</span></div>
+      <div class="horario-row"><span class="horario-dia">Terça-feira</span><span class="horario-hora">08h – 18h</span></div>
+      <div class="horario-row"><span class="horario-dia">Quarta-feira</span><span class="horario-hora">08h – 18h</span></div>
+      <div class="horario-row"><span class="horario-dia">Quinta-feira</span><span class="horario-hora">08h – 18h</span></div>
+      <div class="horario-row"><span class="horario-dia">Sexta-feira</span><span class="horario-hora">08h – 17h</span></div>
+      <div class="horario-row"><span class="horario-dia">Sábado</span><span class="horario-hora">08h – 12h</span></div>
+      <div class="horario-row"><span class="horario-dia">Domingo</span><span class="horario-hora">Fechado</span></div>
+      <a href="https://wa.me/5527999103033" target="_blank" style="display:block;margin-top:1.8rem;background:var(--coral);color:#fff;text-align:center;padding:.9rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;">Agendar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <h2>Agende sua consulta hoje mesmo</h2>
+  <p>Entre em contato pelo WhatsApp e garanta seu horário na Odonto Araçá. Rápido, fácil e sem complicação.</p>
+  <a href="https://wa.me/5527999103033" target="_blank" class="btn-cta-coral">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.122 1.528 5.854L.057 23.667a.5.5 0 0 0 .611.612l5.815-1.471A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.867 9.867 0 0 1-5.03-1.378l-.36-.214-3.733.945.978-3.63-.234-.372A9.867 9.867 0 0 1 2.1 12C2.1 6.533 6.533 2.1 12 2.1c5.467 0 9.9 4.433 9.9 9.9 0 5.467-4.433 9.9-9.9 9.9z"/></svg>
+    Falar pelo WhatsApp
+  </a>
+</section>
+<section class="endereco" id="endereco">
+  <div class="endereco-inner">
+    <div class="endereco-info">
+      <h3>Como chegar</h3>
+      <div class="info-row"><div class="icon">📍</div><p><strong>Endereço</strong>Rua Monsenhor Pedrinha, 249<br>Araçá, Linhares — ES</p></div>
+      <div class="info-row"><div class="icon">📱</div><p><strong>WhatsApp</strong>(27) 99910-3033</p></div>
+      <div class="info-row"><div class="icon">🕐</div><p><strong>Horários</strong>Seg–Sex: 08h às 18h<br>Sáb: 08h às 12h</p></div>
+      <a href="https://wa.me/5527999103033" target="_blank" style="display:inline-block;margin-top:1.5rem;background:var(--slate);color:#fff;padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;">Agendar Consulta</a>
+    </div>
+    <div class="map-box">
+      <iframe src="https://maps.google.com/maps?q=Rua+Monsenhor+Pedrinha,+249,+Linhares,+ES&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+<footer>
+  <p><strong>Odonto Araçá</strong> — Clínica Odontológica</p>
+  <p style="margin-top:.5rem;">Rua Monsenhor Pedrinha, 249 — Araçá, Linhares, ES · (27) 99910-3033</p>
+</footer>
+<a href="https://wa.me/5527999103033" target="_blank" class="wa-btn" title="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.122 1.528 5.854L.057 23.667a.5.5 0 0 0 .611.612l5.815-1.471A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.867 9.867 0 0 1-5.03-1.378l-.36-.214-3.733.945.978-3.63-.234-.372A9.867 9.867 0 0 1 2.1 12C2.1 6.533 6.533 2.1 12 2.1c5.467 0 9.9 4.433 9.9 9.9 0 5.467-4.433 9.9-9.9 9.9z"/></svg>
+</a>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  let cur = 0;
+  function goToSlide(n) {
+    slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+    cur = n; slides[cur].classList.add('active'); dots[cur].classList.add('active');
+  }
+  setInterval(() => { goToSlide((cur + 1) % slides.length); }, 4500);
+</script>
+</body>
+</html>
